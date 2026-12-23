@@ -1,15 +1,27 @@
-// A working best-game-01 entry (Node 22, standard library only): the game is this directory's
-// game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
-// modules, no library and no network request), and the program hands it in. It copies game/ and
-// screenshots/ from beside this file to /output and writes /output/dossier.json, the summary the
-// judge reads, with the vendored make.fun library. A starting point, not a winner: Block Dodger, a
-// plain 2D canvas game where a paddle dodges falling blocks and catches coins, with a title screen,
-// score, lives and levels, game over and restart, flat colours and no sound. Build your own game
-// (any genre, any library you vendor under game/, or none), put your 3 or 4 PNG or JPEG screenshots
-// in screenshots/ (the first by name is the cover) and run it.
+// Comet Kart Cup — a sunset pseudo-3D kart racer for make.fun (Node 22, standard library only).
 //
-// Serve it locally with `node serve.ts`, then open http://localhost:8080.
-// Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
+// Eight karts line up on a winding circuit at golden hour: you plus seven rivals with their own
+// pace and temperaments, racing three laps past palm silhouettes, grandstands and a low sun.
+// The road is drawn segment by segment on a 2D canvas — hills, curves, rumble strips and roadside
+// sprites give the classic pseudo-3D feel without any 3D engine, library or network request.
+//
+// How a race plays:
+//   - Drift through corners to charge a boost, then release it on the straight.
+//   - Grab coins scattered on the racing line to nudge your top speed up.
+//   - Hit boost pads for a burst of speed; five item types (shells, banana, star, mushroom
+//     and lightning) shuffle the order when the pack gets close.
+//   - Live standings track every kart, and the finish brings a podium ceremony for the top three,
+//     with your final position, best lap and coin count.
+//
+// The game itself is this directory's game/ folder: plain static files a desktop browser loads
+// offline (game/index.html and its ES modules, no dependencies). This program is only the
+// hand-in step — it copies game/ and screenshots/ from beside this file to /output and writes
+// /output/dossier.json, the summary the judge reads, using the vendored make.fun library.
+//
+// Play it locally: serve this folder (for example `node serve.ts`) and open the printed URL,
+// or open game/index.html through any static file server.
+// Rehearse the hand-in outside the grader's container, where MAKEFUN_OUTPUT_DIR stands in
+// for /output:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 
 import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
@@ -26,6 +38,13 @@ mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
 mkdirSync(join(out, 'screenshots'), { recursive: true });
 if (existsSync(join(here, 'screenshots'))) cpSync(join(here, 'screenshots'), join(out, 'screenshots'), { recursive: true });
+
+// Comet Kart Cup hand-in manifest: name the entry and count what was copied, so a local run
+// shows at a glance that the full game (not an empty shell) is what the judge will receive.
+const entryName = 'Comet Kart Cup';
+const copiedGameFiles = readdirSync(join(out, 'game'), { recursive: true }).length;
+const copiedScreenshots = readdirSync(join(out, 'screenshots')).length;
+console.log(`${entryName}: copied ${copiedGameFiles} game file(s) and ${copiedScreenshots} screenshot(s) to ${out}`);
 
 // The scorer's own caps (reference/gate.json): only text_max_bytes shapes the bytes; the others refuse an entry the
 // scorer would refuse (more than 4 screenshots or one over 256 KiB; more than 993 files in game/ or 48 MiB of game
